@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hair Maiden India × Amber — Content Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #BA7517;
+    --gold-lt: #FDF3E3;
+    --gold-dk: #633806;
+    --black: #111;
+    --offwhite: #FAF8F4;
+    --border: #E8E2D8;
+    --text: #222;
+    --muted: #777;
+    --card-bg: #fff;
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* HEADER */
+  .hero {
+    background: var(--black);
+    padding: 40px 20px 32px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 0.04em;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.6;
+    max-width: 320px;
+    margin: 0 auto 20px;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .badge {
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    color: #ccc;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  /* SECTION LABEL */
+  .section-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 24px 20px 10px;
+  }
+
+  /* CARDS */
+  .card {
+    margin: 0 12px 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .card.open {
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    border-color: #d4c4a0;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card-header:active { background: #fafaf8; }
+
+  .num-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--gold-lt);
+    border: 1px solid #e8d5b0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    color: var(--gold-dk);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .card-meta { flex: 1; min-width: 0; }
+  .card-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--black);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: #f2efea;
+    color: #888;
+    border: 0.5px solid var(--border);
+  }
+
+  .chevron {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #bbb;
+    transition: transform 0.2s;
+    margin-top: 4px;
+  }
+  .card.open .chevron { transform: rotate(180deg); color: var(--gold); }
+  .chevron svg { width: 14px; height: 14px; }
+
+  /* CARD BODY */
+  .card-body {
+    display: none;
+    padding: 0 16px 18px;
+    border-top: 1px solid var(--border);
+  }
+  .card.open .card-body { display: block; }
+
+  .blk-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 16px 0 6px;
+  }
+  .blk-text {
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.65;
+  }
+
+  .hook-box {
+    background: var(--gold-lt);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 12px;
+    margin-top: 4px;
+  }
+  .hook-box p {
+    font-size: 13.5px;
+    color: var(--gold-dk);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .steps { margin-top: 4px; }
+  .step {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 6px 0;
+    border-bottom: 0.5px solid #f0ece5;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-n {
+    width: 20px;
+    height: 20px;
+    background: #f2efea;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 500;
+    color: #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step p { font-size: 13.5px; color: var(--text); line-height: 1.55; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .mini {
+    background: #f8f5f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .mini-lbl {
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #aaa;
+    margin-bottom: 4px;
+  }
+  .mini p {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  /* REQUIREMENTS BAR */
+  .req-bar {
+    margin: 10px 12px 0;
+    background: var(--black);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .req-bar .req-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .req-bar p {
+    font-size: 12px;
+    color: #bbb;
+    line-height: 1.7;
+  }
+  .req-bar strong { color: #fff; font-weight: 500; }
+
+  /* CODE BLOCK */
+  .code-block {
+    margin: 10px 12px 0;
+    background: var(--gold-lt);
+    border: 1px solid #e8d5b0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .code-block .code-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dk);
+    margin-bottom: 6px;
+  }
+  .code-block .code-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.08em;
+    color: var(--gold-dk);
+  }
+  .code-block .code-sub {
+    font-size: 12px;
+    color: var(--gold);
+    margin-top: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Hair Maiden India × Amber Jasmine</div>
+  <h1>Your Content<br><span>Playbook</span></h1>
+  <p class="hero-sub">5 video concepts — scripts, scene setup, lighting, and shot-by-shot breakdowns. Tap each one to expand.</p>
+  <div class="hero-badges">
+    <span class="badge">Raw Indian Curly 16" 18" 20"</span>
+    <span class="badge">Chicago + LA</span>
+    <span class="badge">TikTok · Reels · FB · YouTube</span>
+  </div>
+</div>
+
+<div class="code-block">
+  <div class="code-label">Your promo code — drop this in every bio + caption</div>
+  <div class="code-val">JASSY25OFF</div>
+  <div class="code-sub">25% off for your audience at hairmaidenindia.com</div>
+</div>
+
+<div class="section-title">The 5 Videos</div>
+
+<!-- CARD 1 -->
+<div class="card open" id="c1">
+  <div class="card-header" onclick="toggle('c1')">
+    <div class="num-circle">1</div>
+    <div class="card-meta">
+      <div class="card-title">"I paid $300 and lost my mind"</div>
+      <div class="tags">
+        <span class="tag">Unboxing</span>
+        <span class="tag">TikTok</span>
+        <span class="tag">Reels</span>
+        <span class="tag">60–90 sec</span>
+      </div>
+    </div>
+    <div class="chevron">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="blk-label">Opening hook</div>
+    <div class="hook-box"><p>"I paid $300 for raw Indian temple hair and I'm literally shaking right now — watch this unboxing."</p></div>
+    <div class="blk-label">Scene &amp; setup</div>
+    <p class="blk-text">Sit on your bed or couch, box in your lap, camera close. You want the frame tight — just you and the box. Chicago apartment vibe is perfect. Natural and messy-real is better than staged.</p>
+    <div class="blk-label">Lighting</div>
+    <p class="blk-text">Ring light or a lamp behind the camera, slightly above eye level. Soft diffused light so your face glows while the hair textures pop.</p>
+    <div class="blk-label">Shot-by-shot</div>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><p>Open camera. Take a breath. Go: "Wait. I need to show you this."</p></div>
+      <div class="step"><div class="step-n">2</div><p>Pull bundles out slowly. Let the hair unfurl. Don't rush — let the silence do the work.</p></div>
+      <div class="step"><div class="step-n">3</div><p>Hold the curls up near your face. Compare to your natural texture. React genuinely.</p></div>
+      <div class="step"><div class="step-n">4</div><p>Smell it — raw Indian hair smells natural, it's real. If you react, that's gold content.</p></div>
+      <div class="step"><div class="step-n">5</div><p>Outro: "This is from Hair Maiden India, they're in LA. Link in bio. @hairmaidenindia — use my code JASSY25OFF."</p></div>
+    </div>
+    <div class="two-col">
+      <div class="mini"><div class="mini-lbl">Why it works</div><p>Genuine reaction = social trust. Viewers feel what you feel.</p></div>
+      <div class="mini"><div class="mini-lbl">Send to Rocky</div><p>Full raw unedited file — he'll cut short clips from it.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="card" id="c2">
+  <div class="card-header" onclick="toggle('c2')">
+    <div class="num-circle">2</div>
+    <div class="card-meta">
+      <div class="card-title">"0 to 100 — the transformation"</div>
+      <div class="tags">
+        <span class="tag">Transition</span>
+        <span class="tag">TikTok</span>
+        <span class="tag">Pinterest</span>
+        <span class="tag">30–45 sec</span>
+      </div>
+    </div>
+    <div class="chevron">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="blk-label">Opening hook</div>
+    <div class="hook-box"><p>No words needed. Music drop + before/after transition = the whole video. Let the transformation speak.</p></div>
+    <div class="blk-label">Scene &amp; setup</div>
+    <p class="blk-text">Find a clean wall in your Chicago space — white, beige, brick, anything with personality. Film the "before" clip first, mark your exact spot, then install and film the "after" from the same angle. The cut is the content.</p>
+    <div class="blk-label">Lighting</div>
+    <p class="blk-text">Bright natural light from a window beside you, not behind. If you can shoot near a window at 4–6pm, the curls catch that golden hour light like nothing else.</p>
+    <div class="blk-label">Shot-by-shot</div>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><p>Before clip: hair natural/wrapped, simple cute look, no glam. 3–5 seconds.</p></div>
+      <div class="step"><div class="step-n">2</div><p>Cover camera with your hand or a swipe-up motion — this is the edit cut point.</p></div>
+      <div class="step"><div class="step-n">3</div><p>After clip: HMI curls installed, same wall, elevated outfit. Walk into frame confidently. 10–20 sec.</p></div>
+      <div class="step"><div class="step-n">4</div><p>Add trending audio — slow-to-fast build or a clean music drop matches this perfectly.</p></div>
+      <div class="step"><div class="step-n">5</div><p>Caption: "POV: your hair appointment is on the 10th 👀 @hairmaidenindia JASSY25OFF"</p></div>
+    </div>
+    <div class="two-col">
+      <div class="mini"><div class="mini-lbl">Why it works</div><p>Transition videos loop. People rewatch. Algorithm loves it.</p></div>
+      <div class="mini"><div class="mini-lbl">No voiceover needed</div><p>Silence + music + transformation is the whole script.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="card" id="c3">
+  <div class="card-header" onclick="toggle('c3')">
+    <div class="num-circle">3</div>
+    <div class="card-meta">
+      <div class="card-title">"Why I stopped buying cheap hair"</div>
+      <div class="tags">
+        <span class="tag">Storytime</span>
+        <span class="tag">Talking head</span>
+        <span class="tag">Facebook</span>
+        <span class="tag">90 sec–3 min</span>
+      </div>
+    </div>
+    <div class="chevron">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="blk-label">Opening hook</div>
+    <div class="hook-box"><p>"I was the girl buying cheap bundles every 3 months. Then somebody told me about raw Indian temple hair and I genuinely want to cry because of how long I waited."</p></div>
+    <div class="blk-label">Scene &amp; setup</div>
+    <p class="blk-text">Sit somewhere you feel comfortable — your couch, a chair near a window, even your car. Wherever you naturally talk to the camera. Background should look like your life, not a studio. HMI curls installed and styled.</p>
+    <div class="blk-label">Lighting</div>
+    <p class="blk-text">Soft, warm, natural. Window light to the side of your face — creates depth without harsh shadows. Evening: a warm lamp near you (not behind the camera) keeps it cozy and real.</p>
+    <div class="blk-label">Story — talk through these points naturally</div>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><p>Your worst experience with cheap or processed hair. Be real and relatable.</p></div>
+      <div class="step"><div class="step-n">2</div><p>What raw Indian temple hair actually is — sourced from temples in India, zero processing, real human hair.</p></div>
+      <div class="step"><div class="step-n">3</div><p>How you found Hair Maiden India — mention Rocky, the LA store, how it felt different.</p></div>
+      <div class="step"><div class="step-n">4</div><p>Hold a bundle up. Run your fingers through it. Let them see the texture live.</p></div>
+      <div class="step"><div class="step-n">5</div><p>Outro: "Go check them out, they ship everywhere. @hairmaidenindia — use my code JASSY25OFF."</p></div>
+    </div>
+    <div class="two-col">
+      <div class="mini"><div class="mini-lbl">Why it works</div><p>Story + education = shareability. Women tag their friends in hair content constantly.</p></div>
+      <div class="mini"><div class="mini-lbl">Cross-platform</div><p>Long-form works on Facebook + YouTube. Cut clips for TikTok/Reels.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 4 -->
+<div class="card" id="c4">
+  <div class="card-header" onclick="toggle('c4')">
+    <div class="num-circle">4</div>
+    <div class="card-meta">
+      <div class="card-title">"Day in the life — the hair does everything"</div>
+      <div class="tags">
+        <span class="tag">Lifestyle vlog</span>
+        <span class="tag">All platforms</span>
+        <span class="tag">45–90 sec</span>
+      </div>
+    </div>
+    <div class="chevron">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="blk-label">Opening hook</div>
+    <div class="hook-box"><p>"Day 3 in the hair and it still looks like this. No. Refresh. Needed." [runs hand through curls to camera]</p></div>
+    <div class="blk-label">Scene &amp; setup</div>
+    <p class="blk-text">Compile 6–10 clips throughout your day in Chicago. Morning routine, coffee, going out, evening hang. The whole point is: the hair holds up and looks amazing through a real day. Aspirational but grounded.</p>
+    <div class="blk-label">Lighting</div>
+    <p class="blk-text">Natural light as much as possible. Outdoor Chicago clips — city streets, coffee shop windows — give it an editorial feel. The curls look incredible in natural daylight. Always film facing the light source, not away from it.</p>
+    <div class="blk-label">Clip list — shoot these moments</div>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><p>Morning: waking up, running hand through hair, showing how it looks right out of bed.</p></div>
+      <div class="step"><div class="step-n">2</div><p>Getting ready: scrunching in some product, then a mirror look — hair framing your face.</p></div>
+      <div class="step"><div class="step-n">3</div><p>Out and about: walking, coffee in hand. Candid "I don't know I'm being filmed" energy.</p></div>
+      <div class="step"><div class="step-n">4</div><p>Close-up of the curl pattern in good light — hold a piece to camera and let it bounce.</p></div>
+      <div class="step"><div class="step-n">5</div><p>End of day: show the hair still looks great. No refresh. This is the closer.</p></div>
+    </div>
+    <div class="two-col">
+      <div class="mini"><div class="mini-lbl">Why it works</div><p>Women buy when they see it living in someone's real life — not a photoshoot.</p></div>
+      <div class="mini"><div class="mini-lbl">Chicago advantage</div><p>City backdrop = aspirational. Use those streets.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 5 -->
+<div class="card" id="c5">
+  <div class="card-header" onclick="toggle('c5')">
+    <div class="num-circle">5</div>
+    <div class="card-meta">
+      <div class="card-title">The 5-minute "from the heart" video</div>
+      <div class="tags">
+        <span class="tag">Long-form</span>
+        <span class="tag">YouTube</span>
+        <span class="tag">Facebook</span>
+        <span class="tag">~5 min</span>
+      </div>
+    </div>
+    <div class="chevron">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="blk-label">The vibe</div>
+    <p class="blk-text">Not a commercial. Amber sitting down talking like she would to her best friend — about her hair journey, finding HMI, and what it meant to be treated like family. Rocky will cut this into short-form clips and informational content.</p>
+    <div class="blk-label">Scene &amp; setup</div>
+    <p class="blk-text">Clean background with personality — your apartment, a nice chair, somewhere you feel at home. HMI curls installed and styled exactly how you love them. Treat it like a sit-down interview with yourself.</p>
+    <div class="blk-label">Lighting</div>
+    <p class="blk-text">Your best setup. Ring light or two soft lights — one as key, one as fill — to eliminate harsh shadows. You're on camera for 5 minutes, face should look beautiful. Warm tone preferred over cool.</p>
+    <div class="blk-label">Talk through these points — from the heart, no script</div>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><p>Your hair story before HMI — the struggle, the money wasted, what you were looking for.</p></div>
+      <div class="step"><div class="step-n">2</div><p>What raw Indian temple hair is and why it's different from everything else on the market.</p></div>
+      <div class="step"><div class="step-n">3</div><p>Finding Hair Maiden India — the LA store, the vibe, your first impression.</p></div>
+      <div class="step"><div class="step-n">4</div><p>Rocky specifically — how he takes care of you, the personal touch, why it feels like family not a transaction.</p></div>
+      <div class="step"><div class="step-n">5</div><p>The hair itself — show it, describe how it holds, how it feels, how it changed how you carry yourself.</p></div>
+      <div class="step"><div class="step-n">6</div><p>Who you'd recommend HMI to and why they should go — natural close, not a pitch.</p></div>
+      <div class="step"><div class="step-n">7</div><p>End: drop your code JASSY25OFF + @hairmaidenindia + where to find them. Keep it casual and warm.</p></div>
+    </div>
+    <div class="two-col">
+      <div class="mini"><div class="mini-lbl">Why it works</div><p>Heartfelt stories convert. Best long-term HMI asset.</p></div>
+      <div class="mini"><div class="mini-lbl">Raw file</div><p>Send full unedited video to Rocky — he'll cut clips, shorts, quotes from it.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- REQUIREMENTS BAR -->
+<div class="req-bar">
+  <div class="req-label">Required on every post</div>
+  <p><strong>@hairmaidenindia</strong> tag · <strong>JASSY25OFF</strong> in bio · post to Instagram, Facebook, TikTok, YouTube, Pinterest &amp; Threads · all posts permanent · all raw video files to Rocky</p>
+</div>
+
+<script>
+function toggle(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
